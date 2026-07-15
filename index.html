@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Skills Registry</title>
+    <script>
+      // Prevent "Cannot set property fetch of #<Window> which has only a getter"
+      // in sandbox/iframe environments when third-party libraries (e.g. formdata-polyfill) attempt to wrap it.
+      (function() {
+        try {
+          var originalFetch = window.fetch || globalThis.fetch;
+          if (originalFetch) {
+            var patch = {
+              value: originalFetch,
+              writable: true,
+              configurable: true,
+              enumerable: true
+            };
+            Object.defineProperty(window, 'fetch', patch);
+            if (typeof globalThis !== 'undefined') {
+              Object.defineProperty(globalThis, 'fetch', patch);
+            }
+          }
+        } catch (e) {
+          console.warn("Unable to patch fetch for write access:", e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

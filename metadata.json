@@ -1,0 +1,6 @@
+{
+  "name": "Agent Skills Registry",
+  "description": "An elegant dashboard to explore, save, and manage Agent Skills from the official anthropics/skills repository, plus create and persist custom developer agent tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
